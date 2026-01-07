@@ -1,6 +1,6 @@
-# Escore
+# Scorely-API
 
-Escore is a comprehensive esports management and notification platform built with Spring Boot and JHipster. It provides tools for tracking esports matches, managing teams and players, and delivering real-time notifications to users through Firebase Cloud Messaging (FCM).
+Scorely is a comprehensive esports management and notification platform built with Spring Boot and JHipster. It provides tools for tracking esports matches, managing teams and players, and delivering real-time notifications to users through Firebase Cloud Messaging (FCM).
 
 ## Key Features
 
