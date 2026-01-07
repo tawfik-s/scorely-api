@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "changelogDate": "20251026180302"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "region",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "logo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "logoDark",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "foundedDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "worldRanking",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "numberOfAchievements",
+      "fieldType": "Integer"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Team",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "achievement",
+      "otherEntityRelationshipName": "team",
+      "relationshipName": "achievements",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "player",
+      "relationshipName": "captain",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "country",
+      "relationshipName": "country",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "tournament",
+      "relationshipName": "tournament",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "game",
+      "relationshipName": "game",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "socialLink",
+      "otherEntityRelationshipName": "team",
+      "relationshipName": "socialLinks",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

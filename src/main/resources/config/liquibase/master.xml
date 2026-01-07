@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180202_added_entity_Match.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180302_added_entity_Team.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180402_added_entity_Player.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180502_added_entity_Game.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180602_added_entity_Tournament.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180702_added_entity_News.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180802_added_entity_Transfer.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180902_added_entity_Prediction.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181002_added_entity_UserFavorite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181102_added_entity_SupportTicket.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181202_added_entity_Standing.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181302_added_entity_Bracket.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181402_added_entity_Lineup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181502_added_entity_Achievement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181602_added_entity_Notification.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181702_added_entity_AppSettings.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050402_added_entity_SocialLink.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050403_added_entity_Country.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050404_added_entity_FavoriteCharacter.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050405_added_entity_AvatarIcon.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20251026180202_added_entity_constraints_Match.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180302_added_entity_constraints_Team.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180402_added_entity_constraints_Player.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180602_added_entity_constraints_Tournament.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180702_added_entity_constraints_News.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180802_added_entity_constraints_Transfer.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026180902_added_entity_constraints_Prediction.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181002_added_entity_constraints_UserFavorite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181102_added_entity_constraints_SupportTicket.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181202_added_entity_constraints_Standing.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181302_added_entity_constraints_Bracket.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181402_added_entity_constraints_Lineup.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181502_added_entity_constraints_Achievement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251026181602_added_entity_constraints_Notification.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050402_added_entity_constraints_SocialLink.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251105050404_added_entity_constraints_FavoriteCharacter.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

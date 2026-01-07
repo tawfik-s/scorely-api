@@ -1,0 +1,93 @@
+{
+  "annotations": {
+    "changelogDate": "20251026180202"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "matchDate",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "matchTime",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "MatchStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "UPCOMING,LIVE,FINISHED,CANCELLED"
+    },
+    {
+      "fieldName": "matchType",
+      "fieldType": "MatchType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "TEAM,SOLO"
+    },
+    {
+      "fieldName": "seriesFormat",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "venueType",
+      "fieldType": "VenueType",
+      "fieldValues": "ONLINE,OFFLINE"
+    },
+    {
+      "fieldName": "player1Score",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "player2Score",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "summary",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "venue",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "streamUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "vodUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "stage",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Match",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "tournament",
+      "relationshipName": "tournament",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "winningTeam",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "team",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

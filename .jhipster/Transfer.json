@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20251026180802"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "transferDate",
+      "fieldType": "ZonedDateTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "transferFee",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Transfer",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "player",
+      "relationshipName": "player",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "fromTeam",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "toTeam",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

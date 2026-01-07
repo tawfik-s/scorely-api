@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity News.
+    -->
+    <changeSet id="20251026180702-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="news_id"
+                                 baseTableName="rel_news__game"
+                                 constraintName="fk_rel_news__game__news_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="news"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="game_id"
+                                 baseTableName="rel_news__game"
+                                 constraintName="fk_rel_news__game__game_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="game"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="news_id"
+                                 baseTableName="rel_news__team"
+                                 constraintName="fk_rel_news__team__news_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="news"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="rel_news__team"
+                                 constraintName="fk_rel_news__team__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="team"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="news_id"
+                                 baseTableName="rel_news__tournament"
+                                 constraintName="fk_rel_news__tournament__news_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="news"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tournament_id"
+                                 baseTableName="rel_news__tournament"
+                                 constraintName="fk_rel_news__tournament__tournament_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tournament"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="news_id"
+                                 baseTableName="rel_news__player"
+                                 constraintName="fk_rel_news__player__news_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="news"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="rel_news__player"
+                                 constraintName="fk_rel_news__player__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="news_id"
+                                 baseTableName="rel_news__transfer"
+                                 constraintName="fk_rel_news__transfer__news_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="news"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="transfer_id"
+                                 baseTableName="rel_news__transfer"
+                                 constraintName="fk_rel_news__transfer__transfer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="transfer"
+                                 />
+    </changeSet>
+</databaseChangeLog>

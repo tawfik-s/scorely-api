@@ -1,0 +1,11 @@
+id;bracket_data;bracket_type
+1;../fake-data/blob/hipster.txt;DOUBLE_ELIMINATION
+2;../fake-data/blob/hipster.txt;DOUBLE_ELIMINATION
+3;../fake-data/blob/hipster.txt;DOUBLE_ELIMINATION
+4;../fake-data/blob/hipster.txt;ROUND_ROBIN
+5;../fake-data/blob/hipster.txt;ROUND_ROBIN
+6;../fake-data/blob/hipster.txt;SINGLE_ELIMINATION
+7;../fake-data/blob/hipster.txt;SINGLE_ELIMINATION
+8;../fake-data/blob/hipster.txt;SINGLE_ELIMINATION
+9;../fake-data/blob/hipster.txt;DOUBLE_ELIMINATION
+10;../fake-data/blob/hipster.txt;ROUND_ROBIN

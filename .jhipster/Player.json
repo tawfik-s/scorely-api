@@ -1,0 +1,120 @@
+{
+  "annotations": {
+    "changelogDate": "20251026180402"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "firstName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "birthDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "nationality",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "photo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "photoDark",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "images",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "imagesDark",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "socialLink",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "totalEarnings",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "mainGame",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "numberOfAchievements",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "marketValue",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "worldRanking",
+      "fieldType": "Integer"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Player",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "achievement",
+      "otherEntityRelationshipName": "player",
+      "relationshipName": "achievements",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "country",
+      "relationshipName": "country",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "team",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "game",
+      "relationshipName": "game",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "tournament",
+      "relationshipName": "tournament",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "socialLink",
+      "otherEntityRelationshipName": "player",
+      "relationshipName": "socialLinks",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "favoriteCharacter",
+      "otherEntityRelationshipName": "player",
+      "relationshipName": "favoriteCharacters",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

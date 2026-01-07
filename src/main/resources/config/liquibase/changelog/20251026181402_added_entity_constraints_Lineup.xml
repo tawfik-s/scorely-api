@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Lineup.
+    -->
+    <changeSet id="20251026181402-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="match_id"
+                                 baseTableName="lineup"
+                                 constraintName="fk_lineup__match_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="match"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="lineup"
+                                 constraintName="fk_lineup__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="team"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="lineup_id"
+                                 baseTableName="rel_lineup__player"
+                                 constraintName="fk_rel_lineup__player__lineup_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="lineup"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="rel_lineup__player"
+                                 constraintName="fk_rel_lineup__player__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+    </changeSet>
+</databaseChangeLog>

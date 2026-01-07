@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20251026181302"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "bracketData",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "bracketType",
+      "fieldType": "BracketType",
+      "fieldValues": "SINGLE_ELIMINATION,DOUBLE_ELIMINATION,ROUND_ROBIN"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Bracket",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "tournament",
+      "relationshipName": "tournament",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

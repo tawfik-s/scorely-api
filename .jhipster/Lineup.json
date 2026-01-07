@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "changelogDate": "20251026181402"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [],
+  "jpaMetamodelFiltering": true,
+  "name": "Lineup",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "match",
+      "relationshipName": "match",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "team",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "player",
+      "relationshipName": "player",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

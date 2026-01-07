@@ -1,0 +1,11 @@
+id;transfer_date;transfer_fee;description
+1;2025-10-26T15:54:21;16080.17;../fake-data/blob/hipster.txt
+2;2025-10-26T04:13:01;25140.95;../fake-data/blob/hipster.txt
+3;2025-10-26T17:16:05;31955.31;../fake-data/blob/hipster.txt
+4;2025-10-26T03:00:36;21598.19;../fake-data/blob/hipster.txt
+5;2025-10-26T01:30:15;16852.83;../fake-data/blob/hipster.txt
+6;2025-10-26T02:21:02;29367.61;../fake-data/blob/hipster.txt
+7;2025-10-25T18:50:59;18736.19;../fake-data/blob/hipster.txt
+8;2025-10-26T08:57:21;17886.32;../fake-data/blob/hipster.txt
+9;2025-10-26T12:08:24;5771.58;../fake-data/blob/hipster.txt
+10;2025-10-26T17:13:34;13231.78;../fake-data/blob/hipster.txt

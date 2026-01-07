@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get FCM Token for Testing</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; text-align: center; }
+    .container { max-width: 600px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9; }
+    h1 { color: #333; }
+    p { margin-top: 20px; }
+    #tokenDisplay { font-family: monospace; background-color: #e0e0e0; padding: 10px; border-radius: 4px; overflow-wrap: break-word; word-break: break-all; text-align: left; }
+    .instructions { font-size: 0.9em; color: #555; margin-top: 30px; text-align: left; }
+    .error { color: red; font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Firebase FCM Token Generator</h1>
+  <p>This page will try to generate an FCM token for your testing. You might be prompted to allow notifications.</p>
+  <p>Your FCM Token:</p>
+  <div id="tokenDisplay">Loading...</div>
+  <div id="errorDisplay" class="error"></div>
+
+  <p class="instructions">
+    <strong>Instructions:</strong>
+  <ol class="instructions">
+    <li>Replace the `YOUR_..._HERE` placeholders in the script below with your actual Firebase project configuration. You can find this in your Firebase Console under "Project settings" -> "General" -> "Your apps" (click on your web app) -> "Firebase SDK snippet" -> "Config".</li>
+    <li>Save this file as an HTML file (e.g., `get-fcm-token.html`).</li>
+    <li>Open the file in a modern web browser (e.g., Chrome, Firefox, Edge).</li>
+    <li>When prompted, allow notification permissions for this page.</li>
+    <li>Your generated FCM token will appear above. Copy it and use it for your backend testing!</li>
+  </ol>
+  </p>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+<script type="module">
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDXGzpfiO2M8D1ujN0DjY5ZT0SD6Ng08pQ",
+    authDomain: "escore-63cc9.firebaseapp.com",
+    projectId: "escore-63cc9",
+    storageBucket: "escore-63cc9.firebasestorage.app",
+    messagingSenderId: "432399984097",
+    appId: "1:432399984097:web:e75504f1eb000d427d1ea0",
+    measurementId: "G-5EGLGGSSW3"
+  };
+
+
+
+  // Initialize Firebase
+  const app = firebase.initializeApp(firebaseConfig);
+  const messaging = firebase.messaging();
+
+  // Get and display the FCM token
+  async function getFCMToken() {
+    const tokenDisplay = document.getElementById('tokenDisplay');
+    const errorDisplay = document.getElementById('errorDisplay');
+    tokenDisplay.textContent = 'Generating token...';
+    errorDisplay.textContent = '';
+
+    try {
+      // Request notification permission
+      const permission = await Notification.requestPermission();
+
+      if (permission === 'granted') {
+        console.log('Notification permission granted.');
+        const currentToken = await messaging.getToken({
+          vapidKey: 'BKMVcDJ66OW_RjZKyEQntBWWXohPOGwSJBt-uLWvf1wxKqO4cJVjvJjujDJLIqeRy9uVEQ1oS5dlyA4Zz0giYAI' // This is essential for web push
+        });
+
+        if (currentToken) {
+          tokenDisplay.textContent = currentToken;
+          console.log('FCM Token:', currentToken);
+        } else {
+          tokenDisplay.textContent = 'No FCM token received. Make sure you granted notification permission and your configuration is correct.';
+          console.warn('No registration token available. Request permission to generate one.');
+        }
+      } else {
+        tokenDisplay.textContent = 'Notification permission denied. Cannot generate FCM token.';
+        errorDisplay.textContent = 'Notification permission was denied. Please allow notifications to generate a token.';
+        console.warn('Notification permission denied.');
+      }
+    } catch (error) {
+      console.error('Error getting FCM token:', error);
+      tokenDisplay.textContent = 'Error generating token. Check console for details.';
+      errorDisplay.textContent = `Error: ${error.message}`;
+    }
+  }
+
+  // Call the function when the page loads
+  getFCMToken();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "annotations": {
+    "changelogDate": "20251026180702"
+  },
+  "applications": ["escore"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "content",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "summary",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "image",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "imageDark",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "videoUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "publishDate",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "fieldName": "authorName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "authorPicture",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "authorProfile",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "externalUrl",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "NewsStatus",
+      "fieldValues": "DRAFT,SCHEDULED,PUBLISHED"
+    },
+    {
+      "fieldName": "newsType",
+      "fieldType": "NewsType",
+      "fieldValues": "GENERAL,TRANSFER,MATCH_RECAP,TRENDING"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "News",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "game",
+      "relationshipName": "game",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "team",
+      "relationshipName": "team",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "tournament",
+      "relationshipName": "tournament",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "player",
+      "relationshipName": "player",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "transfer",
+      "relationshipName": "transfer",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

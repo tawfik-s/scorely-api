@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Player.
+    -->
+    <changeSet id="20251026180402-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="country_id"
+                                 baseTableName="player"
+                                 constraintName="fk_player__country_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="country"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="rel_player__team"
+                                 constraintName="fk_rel_player__team__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="rel_player__team"
+                                 constraintName="fk_rel_player__team__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="team"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="rel_player__game"
+                                 constraintName="fk_rel_player__game__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="game_id"
+                                 baseTableName="rel_player__game"
+                                 constraintName="fk_rel_player__game__game_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="game"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="rel_player__tournament"
+                                 constraintName="fk_rel_player__tournament__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tournament_id"
+                                 baseTableName="rel_player__tournament"
+                                 constraintName="fk_rel_player__tournament__tournament_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tournament"
+                                 />
+    </changeSet>
+</databaseChangeLog>

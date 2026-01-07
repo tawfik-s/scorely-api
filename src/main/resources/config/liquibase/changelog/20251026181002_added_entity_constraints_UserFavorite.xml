@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity UserFavorite.
+    -->
+    <changeSet id="20251026181002-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="user_favorite"
+                                 constraintName="fk_user_favorite__user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="team_id"
+                                 baseTableName="user_favorite"
+                                 constraintName="fk_user_favorite__team_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="team"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="player_id"
+                                 baseTableName="user_favorite"
+                                 constraintName="fk_user_favorite__player_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="player"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="game_id"
+                                 baseTableName="user_favorite"
+                                 constraintName="fk_user_favorite__game_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="game"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tournament_id"
+                                 baseTableName="user_favorite"
+                                 constraintName="fk_user_favorite__tournament_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tournament"
+                                 />
+    </changeSet>
+</databaseChangeLog>
